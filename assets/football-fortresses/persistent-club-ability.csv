@@ -1,0 +1,196 @@
+﻿league,club,persistent_remaining_ability_global_mean_zero
+Bundesliga,Augsburg,0.0062445259197
+Bundesliga,Bayern Munich,1.65277365337
+Bundesliga,Bielefeld,-0.312784608231
+Bundesliga,Bochum,-0.482010350712
+Bundesliga,Braunschweig,-0.855702578268
+Bundesliga,Cottbus,-0.39576545453
+Bundesliga,Darmstadt,-0.323229761016
+Bundesliga,Dortmund,0.935074471883
+Bundesliga,Ein Frankfurt,0.109260935342
+Bundesliga,FC Koln,0.00461578920645
+Bundesliga,Fortuna Dusseldorf,-0.239286572178
+Bundesliga,Freiburg,-0.0789072788878
+Bundesliga,Greuther Furth,-0.622230398988
+Bundesliga,Hamburg,-0.170197234924
+Bundesliga,Hannover,-0.39886259095
+Bundesliga,Heidenheim,-0.00708688972666
+Bundesliga,Hertha,0.0239320956066
+Bundesliga,Hoffenheim,0.283821263323
+Bundesliga,Holstein Kiel,-0.320220872018
+Bundesliga,Ingolstadt,-0.0299030944015
+Bundesliga,Kaiserslautern,0.023822831338
+Bundesliga,Karlsruhe,-0.465582820758
+Bundesliga,Leverkusen,0.941737600126
+Bundesliga,M'gladbach,0.0811207883372
+Bundesliga,Mainz,0.0919732804245
+Bundesliga,Nurnberg,-0.402602541727
+Bundesliga,Paderborn,-0.681165594494
+Bundesliga,RB Leipzig,0.793302630576
+Bundesliga,Schalke 04,0.299631026436
+Bundesliga,St Pauli,-0.15863382368
+Bundesliga,Stuttgart,0.189345067146
+Bundesliga,Union Berlin,0.0513549451827
+Bundesliga,Werder Bremen,0.160392096289
+Bundesliga,Wolfsburg,0.295769464982
+La Liga,Alaves,0.0579973007424
+La Liga,Almeria,-0.371336243368
+La Liga,Ath Bilbao,0.28084198738
+La Liga,Ath Madrid,0.836624349203
+La Liga,Barcelona,1.80458128078
+La Liga,Betis,0.25540993552
+La Liga,Cadiz,-0.331416016605
+La Liga,Celta,0.18960716694
+La Liga,Cordoba,-0.562417866529
+La Liga,Eibar,0.092470925666
+La Liga,Elche,-0.288412676799
+La Liga,Espanol,0.0353052764726
+La Liga,Getafe,0.0503209123355
+La Liga,Girona,0.301150496942
+La Liga,Granada,-0.491477598292
+La Liga,Hercules,-0.461428959836
+La Liga,Huesca,-0.151552734466
+La Liga,La Coruna,-0.177258520068
+La Liga,Las Palmas,-0.338594409651
+La Liga,Leganes,-0.0639962642331
+La Liga,Levante,-0.0824794308167
+La Liga,Malaga,0.0942796035769
+La Liga,Mallorca,-0.168313069204
+La Liga,Numancia,-1.02032291365
+La Liga,Osasuna,-0.123469362342
+La Liga,Oviedo,-0.505641307381
+La Liga,Real Madrid,1.56819883938
+La Liga,Recreativo,0.109216260492
+La Liga,Santander,0.136277791209
+La Liga,Sevilla,0.359720244926
+La Liga,Sociedad,0.317535353887
+La Liga,Sp Gijon,-0.24194106829
+La Liga,Tenerife,-0.933447839114
+La Liga,Valencia,0.400570331304
+La Liga,Valladolid,-0.40553934771
+La Liga,Vallecano,-0.152927861451
+La Liga,Villarreal,0.45928354454
+La Liga,Xerez,-0.279676190307
+La Liga,Zaragoza,-0.197741921182
+Ligue 1,Ajaccio,-0.490977261219
+Ligue 1,Ajaccio GFCO,0.0709062767213
+Ligue 1,Amiens,-0.178846184637
+Ligue 1,Angers,-0.057078174928
+Ligue 1,Auxerre,0.0385187778551
+Ligue 1,Bastia,-0.500013173233
+Ligue 1,Bordeaux,0.171483155568
+Ligue 1,Boulogne,-0.363085487574
+Ligue 1,Brest,-0.0293424363432
+Ligue 1,Caen,0.0055876791597
+Ligue 1,Clermont,-0.129738211182
+Ligue 1,Dijon,-0.458932070662
+Ligue 1,Evian Thonon Gaillard,0.00815404602569
+Ligue 1,Grenoble,-0.369687213777
+Ligue 1,Guingamp,-0.333704604801
+Ligue 1,Le Havre,-0.0927197071937
+Ligue 1,Le Mans,-0.157846396973
+Ligue 1,Lens,0.219431673004
+Ligue 1,Lille,0.400590574815
+Ligue 1,Lorient,-0.195544864492
+Ligue 1,Lyon,0.52026315334
+Ligue 1,Marseille,0.599923367884
+Ligue 1,Metz,-0.576120166465
+Ligue 1,Monaco,0.502862890806
+Ligue 1,Montpellier,0.141972429723
+Ligue 1,Nancy,0.0966238233876
+Ligue 1,Nantes,-0.00909603661892
+Ligue 1,Nice,0.140232027442
+Ligue 1,Nimes,0.00855502241745
+Ligue 1,Paris FC,0.447112196193
+Ligue 1,Paris SG,1.03910903743
+Ligue 1,Reims,0.0583091245402
+Ligue 1,Rennes,0.22988296973
+Ligue 1,Sochaux,-0.237730020655
+Ligue 1,Strasbourg,0.178587140893
+Ligue 1,Toulouse,0.107926275646
+Ligue 1,Troyes,-0.615981102786
+Ligue 1,Valenciennes,-0.189588529039
+PremierLeague,Arsenal,0.645009176588
+PremierLeague,Aston Villa,0.0263391401223
+PremierLeague,Birmingham,-0.0143757289859
+PremierLeague,Blackburn,-0.437361536333
+PremierLeague,Blackpool,0.0719374746083
+PremierLeague,Bolton,-0.0647525114129
+PremierLeague,Bournemouth,0.0276342147145
+PremierLeague,Brentford,0.310840269659
+PremierLeague,Brighton,0.265644714239
+PremierLeague,Burnley,-0.153481506145
+PremierLeague,Cardiff,-0.308962355511
+PremierLeague,Chelsea,0.652989223213
+PremierLeague,Crystal Palace,0.338863210051
+PremierLeague,Everton,0.193202750596
+PremierLeague,Fulham,-0.0226425746149
+PremierLeague,Huddersfield,-0.446523960915
+PremierLeague,Hull,-0.208583837447
+PremierLeague,Ipswich,-0.0209607161588
+PremierLeague,Leeds,-0.197828293671
+PremierLeague,Leicester,0.0677460916487
+PremierLeague,Liverpool,0.623044784757
+PremierLeague,Luton,-0.363057181295
+PremierLeague,Man City,0.876977318743
+PremierLeague,Man United,0.491634611441
+PremierLeague,Middlesbrough,-0.499816880755
+PremierLeague,Newcastle,0.000452923483478
+PremierLeague,Norwich,-0.567125327274
+PremierLeague,Nott'm Forest,0.0835796615244
+PremierLeague,Portsmouth,-0.29308061846
+PremierLeague,QPR,-0.363249242398
+PremierLeague,Reading,-0.357681064272
+PremierLeague,Sheffield United,-0.618624233612
+PremierLeague,Southampton,0.0400966676204
+PremierLeague,Stoke,-0.1965712968
+PremierLeague,Sunderland,-0.025462488904
+PremierLeague,Swansea,0.0020250360615
+PremierLeague,Tottenham,0.547192110604
+PremierLeague,Watford,-0.0115063141694
+PremierLeague,West Brom,-0.00678831461955
+PremierLeague,West Ham,0.0607398658549
+PremierLeague,Wigan,-0.132819473214
+PremierLeague,Wolves,-0.0146937885631
+Serie A,Atalanta,0.466490251673
+Serie A,Bari,0.0169320181818
+Serie A,Benevento,-0.943153447034
+Serie A,Bologna,0.133897262281
+Serie A,Brescia,-0.0735318199643
+Serie A,Cagliari,-0.133690937843
+Serie A,Carpi,-0.0191380745119
+Serie A,Catania,-0.188503556591
+Serie A,Cesena,-0.198152406067
+Serie A,Chievo,0.0509452468427
+Serie A,Como,0.758500039303
+Serie A,Cremonese,-0.0716463422866
+Serie A,Crotone,-0.372297941039
+Serie A,Empoli,-0.00874506321971
+Serie A,Fiorentina,0.393265563051
+Serie A,Frosinone,-0.38354985163
+Serie A,Genoa,0.00927622340708
+Serie A,Inter,0.791516806143
+Serie A,Juventus,0.805734923449
+Serie A,Lazio,0.467351743312
+Serie A,Lecce,0.0299606049731
+Serie A,Livorno,-0.593853185371
+Serie A,Milan,0.634735235639
+Serie A,Monza,-0.0821899410927
+Serie A,Napoli,0.814724895398
+Serie A,Novara,-0.251241262751
+Serie A,Palermo,-0.111011532704
+Serie A,Parma,-0.0140072191486
+Serie A,Pescara,-0.523263924369
+Serie A,Pisa,-0.74402835856
+Serie A,Reggina,-0.626756709726
+Serie A,Roma,0.524785807852
+Serie A,Salernitana,-0.474919927333
+Serie A,Sampdoria,-0.106145586828
+Serie A,Sassuolo,0.135725571669
+Serie A,Siena,0.0335618216247
+Serie A,Spal,0.230394696076
+Serie A,Spezia,-0.385441654837
+Serie A,Torino,0.237960657172
+Serie A,Udinese,0.177850649469
+Serie A,Venezia,-0.284547399448
+Serie A,Verona,-0.123793875164
