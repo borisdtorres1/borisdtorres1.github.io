@@ -1,6 +1,23 @@
 (() => {
   'use strict';
   const data = JSON.parse(document.getElementById('expertise-data').textContent);
+  const modelChoice = document.getElementById('model-choice');
+  function showModel() {
+    const model = data.models[modelChoice.value];
+    document.getElementById('model-result').textContent =
+      model.percent_association.toFixed(1) + '% higher fitted wages for one SD more expertise';
+    document.getElementById('model-beta').textContent = model.beta.toFixed(4);
+    document.getElementById('model-percentage').textContent = (100 * Math.expm1(model.beta)).toFixed(1) + '%';
+    document.getElementById('model-fit').textContent =
+      (model.weighted ? 'The employment-weighted' : 'The unweighted') +
+      ' model has R² = ' + model.r_squared.toFixed(3) +
+      '. The sample stays at ' + model.n.toLocaleString('en-US') + ' occupations.';
+  }
+  modelChoice.addEventListener('change', showModel);
+  modelChoice.addEventListener('input', showModel);
+  window.addEventListener('pageshow', showModel);
+  showModel();
+
   const steps = [...document.querySelectorAll('.research-step')];
   steps.slice(0, -1).forEach(step => {
     const rail = document.createElement('span');
@@ -22,19 +39,6 @@
   window.addEventListener('resize', alignTimeline);
   window.addEventListener('load', alignTimeline);
   if (window.ResizeObserver) new ResizeObserver(alignTimeline).observe(document.querySelector('.research-timeline'));
-
-  const modelChoice = document.getElementById('model-choice');
-  function showModel() {
-    const model = data.models[modelChoice.value];
-    document.getElementById('model-result').textContent =
-      model.percent_association.toFixed(1) + '% higher fitted wages for one SD more expertise';
-    document.getElementById('model-fit').textContent =
-      (model.weighted ? 'The employment-weighted' : 'The unweighted') +
-      ' model has R² = ' + model.r_squared.toFixed(3) +
-      '. The sample stays at ' + model.n.toLocaleString('en-US') + ' occupations.';
-  }
-  modelChoice.addEventListener('change', showModel);
-  showModel();
 
   const search = document.getElementById('occupation-search');
   const body = document.getElementById('occupation-rows');
@@ -85,7 +89,14 @@
       const tr = document.createElement('tr');
       const title = document.createElement('th');
       title.scope = 'row';
-      title.textContent = row.title;
+      const occupationLink = document.createElement('a');
+      occupationLink.className = 'occupation-onet-link';
+      occupationLink.href = 'https://www.onetonline.org/find/quick?s=' + encodeURIComponent(row.title);
+      occupationLink.target = '_blank';
+      occupationLink.rel = 'noopener noreferrer';
+      occupationLink.textContent = row.title;
+      occupationLink.setAttribute('aria-label', row.title + '. Find this occupation on O*NET, opens in a new tab.');
+      title.append(occupationLink);
       const code = document.createElement('small');
       code.textContent = row.soc + (row.converted ? ' · Annual-pay equivalent' : '');
       code.style.display = 'block';
