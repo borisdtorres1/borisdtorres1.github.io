@@ -20,12 +20,6 @@
     "meaning": "Home goals minus away goals. Positive means a home win, negative means an away win and zero means a draw.",
     "calculation": ""
   },
-  "Y-hat": {
-    "title": "Predicted Home Goal Difference",
-    "origin": 9,
-    "meaning": "The goal margin fitted by the joint regression. It combines Elo, the opponent ability difference, the home baseline and the hosting club effect.",
-    "calculation": ""
-  },
   "E": {
     "title": "Pre-Match ClubElo Rating",
     "origin": null,
@@ -44,41 +38,11 @@
     "meaning": "The change in predicted goal margin associated with a 100-point increase in the home Elo advantage, conditional on the other terms.",
     "calculation": "Estimated jointly with ability and home effects. There is one beta per league across the retained seasons."
   },
-  "beta-hat": {
-    "title": "Estimated Elo Coefficient",
-    "origin": 3,
-    "meaning": "The fitted Elo-to-goal-margin coefficient. The hat indicates an estimate.",
-    "calculation": "It comes from the joint regression, not a separate calibration that is frozen in a later regression."
-  },
-  "a": {
-    "title": "Persistent Remaining Club Ability",
-    "origin": 3,
-    "meaning": "A stable club adjustment in the goal-margin model after accounting for Elo and home effects. It applies through the difference between both opponents.",
-    "calculation": "The underlying coefficient has no season subscript. Elo itself can change every match."
-  },
-  "a-hat": {
-    "title": "Estimated Persistent Remaining Ability",
-    "origin": 3,
-    "meaning": "The fitted persistent club adjustment. The same underlying value applies at home and away across seasons.",
-    "calculation": "For reporting among one season’s active clubs, a common centering shift leaves every opponent difference unchanged."
-  },
-  "seasonal-a": {
-    "title": "Seasonal Remaining Ability: Alternative Model",
-    "origin": 18,
-    "meaning": "A club-season ability adjustment used only in the seasonal-ability sensitivity model.",
-    "calculation": "This changes the strength assumption. It is not an additional term in the persistent main model."
-  },
   "mu": {
     "title": "League-Season Home Baseline",
     "origin": 3,
     "meaning": "The equal-club mean total home effect in that league-season, once r is centered.",
     "calculation": "Estimated jointly with beta, ability and the club home deviations. No separate alpha baseline is added."
-  },
-  "mu-hat": {
-    "title": "Estimated League-Season Home Baseline",
-    "origin": 3,
-    "meaning": "The fitted mean home advantage for the retained clubs in that league-season.",
-    "calculation": "In the balanced sample it equals the mean Elo-adjusted margin from the same fit."
   },
   "r": {
     "title": "Club-Season Extra Home Effect",
@@ -90,25 +54,19 @@
     "title": "Estimated Extra Home Advantage",
     "origin": 3,
     "meaning": "The fitted club-season deviation from average home advantage. Positive is above average; negative is below average.",
-    "calculation": "Estimated directly in the joint model. Its confidence interval is needed before calling a club unusual."
+    "calculation": "Estimated in the joint model. Pointwise confidence intervals do not adjust for the many clubs being compared."
   },
   "r-bar": {
     "title": "Historical Mean Relative Home Advantage",
-    "origin": 14,
-    "meaning": "The average of a club’s estimated relative home effects over its observed seasons.",
+    "origin": 5,
+    "meaning": "The equal-season average of a club’s estimated relative home advantages. The hat marks an estimate and the bar marks its historical average.",
     "calculation": "Each retained season counts equally. Different clubs can have different observed histories."
   },
   "h": {
     "title": "Total Club Home Advantage",
-    "origin": 7,
+    "origin": 4,
     "meaning": "The league-season baseline plus the club’s additional home effect.",
     "calculation": "It is a derived quantity, not a second independent coefficient beside mu and r."
-  },
-  "h-hat": {
-    "title": "Estimated Total Club Home Advantage",
-    "origin": 7,
-    "meaning": "The fitted total home effect, calculated as estimated mu plus estimated r.",
-    "calculation": "It is recovered from the same joint regression."
   },
   "epsilon": {
     "title": "Unexplained Match Variation",
@@ -116,65 +74,17 @@
     "meaning": "The part of the match outcome not explained by the regression components.",
     "calculation": "This is why an individual Elo-adjusted result is not automatically home advantage."
   },
-  "R": {
-    "title": "Elo-Adjusted Goal Difference",
-    "origin": 4,
-    "meaning": "The actual goal difference after subtracting the jointly fitted Elo contribution.",
-    "calculation": "Calculated after estimation; it can still contain the ability difference, home effect and match noise."
-  },
-  "Q": {
-    "title": "Margin After Both Strength Contributions",
-    "origin": 10,
-    "meaning": "R after also subtracting the fitted persistent ability difference.",
-    "calculation": "Averaging this over a club’s home games recovers its fitted total home effect."
-  },
-  "C": {
-    "title": "Set of Clubs",
-    "origin": 5,
-    "meaning": "With a league subscript, all observed clubs in that league. With league and season subscripts, only the clubs active in that retained season.",
-    "calculation": ""
-  },
-  "N": {
-    "title": "Number of Active Clubs",
-    "origin": null,
-    "meaning": "The number of retained clubs in a league-season.",
-    "calculation": ""
-  },
-  "M": {
-    "title": "Matches in a League-Season",
-    "origin": 12,
-    "meaning": "The number of retained fixtures in the complete league-season schedule.",
-    "calculation": "With N retained clubs playing each opponent home and away, M = N(N − 1)."
-  },
-  "home-count": {
-    "title": "Number of Home Fixtures",
-    "origin": 11,
-    "meaning": "The number of retained home matches for the club in that league-season.",
-    "calculation": ""
-  },
   "T": {
     "title": "Number of Observed Seasons",
-    "origin": 14,
+    "origin": 5,
     "meaning": "The number of retained seasons in a club’s historical average.",
     "calculation": ""
   },
   "S": {
     "title": "Set of Observed Seasons",
-    "origin": 14,
+    "origin": 5,
     "meaning": "The retained seasons in which that club appears in that league.",
     "calculation": ""
-  },
-  "SE": {
-    "title": "HC3 Standard Error",
-    "origin": 13,
-    "meaning": "An uncertainty measure calculated from the covariance matrix of the joint regression.",
-    "calculation": "HC3 permits unequal match-error variances. It does not automatically allow arbitrary dependence between matches."
-  },
-  "multiplier": {
-    "title": "The 1.96 Multiplier",
-    "origin": 13,
-    "meaning": "The usual normal-approximation multiplier for a pointwise 95% interval.",
-    "calculation": "It is chosen for the interval, not estimated by OLS."
   },
   "m": {
     "title": "Match Index",
@@ -212,35 +122,11 @@
     "meaning": "Add the terms over the matches, clubs or seasons named under the summation sign.",
     "calculation": "An arithmetic check or average is not another OLS regression."
   },
-  "rho": {
-    "title": "Persistence Coefficient",
-    "origin": 16,
-    "meaning": "The association between the current estimated relative home advantage and the same club’s immediately preceding season.",
-    "calculation": "Estimated in a later AR regression. Its inference is conditional on the estimated effects and has measurement-error limitations."
-  },
-  "delta": {
-    "title": "Post-COVID Shift",
-    "origin": 16,
-    "meaning": "The intercept difference for retained post-COVID season pairs in the AR regression.",
-    "calculation": "This is an era control, not a causal estimate of the pandemic."
-  },
-  "post-covid": {
-    "title": "Post-COVID Indicator",
-    "origin": 16,
-    "meaning": "One for retained seasons starting in 2021 or later, zero for retained pre-COVID seasons.",
-    "calculation": "No lagged pair crosses the two omitted pandemic seasons."
-  },
-  "c": {
-    "title": "AR Intercept",
-    "origin": 16,
-    "meaning": "The starting level in the persistence regression.",
-    "calculation": ""
-  },
-  "v": {
-    "title": "AR Residual",
-    "origin": 16,
-    "meaning": "Variation in current estimated home effects not explained by the lag and era indicator.",
-    "calculation": ""
+  "q": {
+    "title": "Persistent Remaining Club Ability",
+    "origin": 3,
+    "meaning": "A stable club adjustment in the goal-margin model after accounting for Elo and home effects. It applies through the difference between both opponents.",
+    "calculation": "One q is estimated per club within its league. It stays constant across seasons; pre-match Elo can still change each match."
   }
 };
 

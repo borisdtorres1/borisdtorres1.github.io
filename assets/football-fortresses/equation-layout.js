@@ -5,30 +5,47 @@
   const originals = new WeakMap();
   const mathNamespace = 'http://www.w3.org/1998/Math/MathML';
 
-  function wrapLongFormula(math, nodes) {
-    const candidates = nodes.map((node, index) => ({ node, index })).filter(({ node, index }) =>
-      index > 2 && index < nodes.length - 2 && node.localName === 'mo' &&
-      ['+', '−', ','].includes(node.textContent));
-    if (!candidates.length) return;
-    const bounds = math.getBoundingClientRect();
-    const interval = nodes[0]?.textContent === '[';
-    const comma = interval && candidates.find(item => item.node.textContent === ',');
-    const chosen = comma || candidates.reduce((best, item) => {
-      const distance = Math.abs(item.node.getBoundingClientRect().left - bounds.left - bounds.width / 2);
-      return !best || distance < best.distance ? { ...item, distance } : best;
-    }, null);
-    const split = chosen.index + (comma ? 1 : 0);
+  function wrapLongFormula(math, nodes, available) {
+    const groups = [];
+    let group = [];
+    for (const node of nodes) {
+      if (group.length && node.localName === 'mo' && ['+', '−'].includes(node.textContent)) {
+        groups.push(group);
+        group = [];
+      }
+      group.push(node);
+    }
+    if (group.length) groups.push(group);
     const table = document.createElementNS(mathNamespace, 'mtable');
     table.setAttribute('columnalign', 'left');
-    table.setAttribute('rowspacing', '.5em');
-    for (const line of [nodes.slice(0, split), nodes.slice(split)]) {
+    table.setAttribute('rowspacing', '.45em');
+    function newCell() {
       const row = document.createElementNS(mathNamespace, 'mtr');
       const cell = document.createElementNS(mathNamespace, 'mtd');
-      cell.append(...line);
       row.append(cell);
       table.append(row);
+      return cell;
     }
+    let cell = newCell();
     math.replaceChildren(table);
+    for (const term of groups) {
+      const previousCount = cell.children.length;
+      cell.append(...term);
+      if (math.getBoundingClientRect().width > available && previousCount) {
+        cell = newCell();
+        cell.append(...term);
+      }
+      // If even the first term is too long, keep the left side and equality
+      // together, and continue with its right side on the next line.
+      if (math.getBoundingClientRect().width > available) {
+        const children = [...cell.children];
+        const equal = children.findIndex(node => node.localName === 'mo' && node.textContent === '=');
+        if (equal >= 0 && equal < children.length - 1) {
+          cell = newCell();
+          cell.append(...children.slice(equal + 1));
+        }
+      }
+    }
   }
 
   function fitFormula(container, force = false) {
@@ -49,12 +66,11 @@
     math.style.fontSize = baseSize + 'px';
     let natural = math.getBoundingClientRect().width;
     if (natural > available && baseSize * available / natural < 16) {
-      wrapLongFormula(math, original.nodes);
+      wrapLongFormula(math, original.nodes, available);
       natural = math.getBoundingClientRect().width;
     }
     if (natural > available) {
-      const fitted = Math.floor(baseSize * available / natural * 10) / 10;
-      math.style.fontSize = fitted + 'px';
+      math.style.fontSize = Math.floor(baseSize * available / natural * 10) / 10 + 'px';
     }
   }
 

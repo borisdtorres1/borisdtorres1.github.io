@@ -1,0 +1,43 @@
+.ff-carousel{margin:28px 0 36px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0}
+.ff-carousel:focus-visible{outline:3px solid #b9803e;outline-offset:6px}
+.ff-carousel-head{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:12px}
+.ff-carousel-title{margin:0!important;font-size:25px!important}
+.ff-carousel-controls{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.ff-arrow{display:grid;place-items:center;width:44px;height:44px;padding:10px;border:1px solid #b8c9c3;border-radius:50%;background:white;color:var(--green)}
+.ff-arrow:hover{background:var(--soft);border-color:var(--green)}
+.ff-arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ff-carousel-count{min-width:42px;text-align:center;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ff-chart-frame{aspect-ratio:2/1;touch-action:pan-y}
+.ff-chart-frame picture,.ff-chart-frame img{display:block;width:100%;height:100%}
+.ff-chart-frame img{object-fit:contain}
+.ff-carousel figure{margin:0!important}
+.ff-carousel figcaption{margin-top:12px;font-size:14px;color:var(--muted)}
+.ff-dots{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.ff-dot{display:grid;place-items:center;width:30px;height:30px;border:0;background:transparent;padding:8px}
+.ff-dot::after{content:"";display:block;width:8px;height:8px;border-radius:50%;background:#c9d5d0}
+.ff-dot[aria-pressed="true"]::after{background:var(--green);box-shadow:0 0 0 3px #e3eee8}
+
+@media(max-width:650px){.ff-chart-frame{aspect-ratio:1.05/1}.ff-carousel-title{font-size:22px!important}.ff-carousel-head{gap:10px}.ff-carousel-controls{gap:5px}.ff-arrow{width:40px;height:40px;padding:9px}.ff-carousel-count{min-width:32px;font-size:13px}}
+.ff-explorer{margin-top:24px;padding:28px;border:1px solid var(--line);border-radius:4px;background:#f5f8f6}
+.ff-explorer>p:first-child{margin-bottom:22px}
+.ff-filter-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(180px,1fr);gap:16px;margin:0 0 20px}
+.ff-filter-grid label{display:block;font-weight:600;font-size:14px;color:var(--ink);margin-bottom:7px}
+.ff-explorer input,.ff-explorer select{width:100%;min-height:46px;border:1px solid #b8c9c3;border-radius:4px;background:#fff;color:var(--ink);padding:10px 12px;font:inherit;font-size:16px}
+.ff-explorer select{appearance:none;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23216353' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.ff-explorer input:focus-visible,.ff-explorer select:focus-visible{outline:3px solid #b9803e;outline-offset:3px}
+.ff-explorer .table-scroll{margin-top:0;background:#fff}
+.ff-rank-table{min-width:720px}
+.ff-rank-table th,.ff-rank-table td{font-variant-numeric:tabular-nums}
+.ff-rank-table .ff-sort{display:flex;align-items:center;gap:9px;justify-content:space-between;width:100%;border:0;background:transparent;padding:0;min-height:40px;color:inherit;font:inherit;text-align:left;font-weight:600}
+.ff-rank-table .ff-sort:hover{text-decoration:underline;text-underline-offset:3px}
+.ff-sort-mark{font-size:14px;color:#83958c;min-width:12px}
+[aria-sort="ascending"] .ff-sort-mark,[aria-sort="descending"] .ff-sort-mark{color:var(--green)}
+.ff-explorer-status{font-size:14px!important;color:var(--muted);margin:14px 0!important}
+.ff-pages{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:12px;margin:16px 0}
+.ff-page-buttons{display:flex;gap:10px}
+.ff-action{border:1px solid #b8c9c3;background:#fff;border-radius:4px;padding:9px 13px;color:var(--green);font-size:14px;min-height:42px}
+.ff-action:hover{background:var(--soft);border-color:var(--green)}
+.ff-action:disabled{opacity:.45;cursor:default}
+.ff-page-label{font-size:14px;color:var(--muted)}
+.ff-explorer .ff-data-note{font-size:14px;color:var(--muted);margin:20px 0 0}
+@media(max-width:650px){.ff-explorer{padding:18px 14px}.ff-filter-grid{grid-template-columns:1fr}.ff-pages{align-items:flex-start;flex-direction:column}}
