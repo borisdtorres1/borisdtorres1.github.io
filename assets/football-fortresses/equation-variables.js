@@ -5,7 +5,7 @@
   "rating-scale": {
     "title": "Why Divide by 100?",
     "origin": null,
-    "meaning": "The gap is measured in hundreds of Elo points. A 100-point gap becomes 1.",
+    "meaning": "The gap is measured in hundreds of Elo points. A gap of 100 points becomes 1.",
     "calculation": "This scale is chosen for interpretation, not estimated."
   },
   "G": {
@@ -15,64 +15,64 @@
     "calculation": ""
   },
   "Y": {
-    "title": "Actual Home Goal Difference",
+    "title": "Observed Home Goal Difference",
     "origin": 1,
     "meaning": "Home goals minus away goals. Positive means a home win, negative means an away win and zero means a draw.",
     "calculation": ""
   },
   "E": {
-    "title": "Pre-Match ClubElo Rating",
+    "title": "Prematch ClubElo Rating",
     "origin": null,
     "meaning": "A rating measuring strength from previous results. The value used for the match comes from before kickoff.",
     "calculation": "The existing match merge uses the rating valid on the calendar day before kickoff."
   },
   "d": {
-    "title": "Pre-Match Elo Difference",
+    "title": "Observed Prematch Elo Difference",
     "origin": 2,
-    "meaning": "The home rating minus the away rating, divided by 100. A value of 1 means a 100-point home-team advantage.",
+    "meaning": "The home rating minus the away rating, divided by 100. A value of 1 means a home team advantage of 100 points.",
     "calculation": ""
   },
   "beta": {
     "title": "Elo Coefficient",
     "origin": 3,
-    "meaning": "The change in predicted goal margin associated with a 100-point increase in the home Elo advantage, conditional on the other terms.",
+    "meaning": "The change in predicted goal margin associated with an increase of 100 points in the home Elo advantage, conditional on the other terms.",
     "calculation": "Estimated jointly with ability and home effects. There is one beta per league across the retained seasons."
   },
   "mu": {
-    "title": "League-Season Home Baseline",
+    "title": "Home Baseline for the League and Season",
     "origin": 3,
-    "meaning": "The equal-club mean total home effect in that league-season, once r is centered.",
+    "meaning": "The average total home effect across clubs in that league and season, once r is centered.",
     "calculation": "Estimated jointly with beta, ability and the club home deviations. No separate alpha baseline is added."
   },
   "r": {
-    "title": "Club-Season Extra Home Effect",
+    "title": "Extra Home Effect for the Club and Season",
     "origin": 3,
-    "meaning": "A hosting club’s home advantage above or below its league-season average.",
-    "calculation": "The values sum to zero within each league-season."
+    "meaning": "A hosting club’s home advantage above or below the average for its league and season.",
+    "calculation": "The values sum to zero within each league and season."
   },
   "r-hat": {
     "title": "Estimated Extra Home Advantage",
     "origin": 3,
-    "meaning": "The fitted club-season deviation from average home advantage. Positive is above average; negative is below average.",
+    "meaning": "The fitted deviation from average home advantage for that club and season. Positive is above average. Negative is below average.",
     "calculation": "Estimated in the joint model. Pointwise confidence intervals do not adjust for the many clubs being compared."
   },
   "r-bar": {
     "title": "Historical Mean Relative Home Advantage",
     "origin": 5,
-    "meaning": "The equal-season average of a club’s estimated relative home advantages. The hat marks an estimate and the bar marks its historical average.",
+    "meaning": "The average of a club’s estimated relative home advantages, with equal weight for each season. The hat marks an estimate and the bar marks its historical average.",
     "calculation": "Each retained season counts equally. Different clubs can have different observed histories."
   },
   "h": {
     "title": "Total Club Home Advantage",
     "origin": 4,
-    "meaning": "The league-season baseline plus the club’s additional home effect.",
+    "meaning": "The baseline for the league and season plus the club’s additional home effect.",
     "calculation": "It is a derived quantity, not a second independent coefficient beside mu and r."
   },
   "epsilon": {
     "title": "Unexplained Match Variation",
     "origin": 3,
     "meaning": "The part of the match outcome not explained by the regression components.",
-    "calculation": "This is why an individual Elo-adjusted result is not automatically home advantage."
+    "calculation": "This is why an individual result adjusted for Elo is not automatically home advantage."
   },
   "T": {
     "title": "Number of Observed Seasons",
@@ -93,13 +93,13 @@
     "calculation": ""
   },
   "i": {
-    "title": "Home-Team Index",
+    "title": "Home Team Index",
     "origin": null,
     "meaning": "The hosting club for the match. In a club average or constraint, i indexes the club being considered.",
     "calculation": ""
   },
   "j": {
-    "title": "Away-Team Index",
+    "title": "Away Team Index",
     "origin": null,
     "meaning": "The visiting opponent in the match.",
     "calculation": ""
@@ -113,7 +113,7 @@
   "s": {
     "title": "Season Index",
     "origin": null,
-    "meaning": "The season. A previous-season lag refers to the immediately preceding calendar season, not the previous available row.",
+    "meaning": "The season. A lag of one season refers to the immediately preceding calendar season, not the previous available row.",
     "calculation": ""
   },
   "sum": {
@@ -125,8 +125,8 @@
   "q": {
     "title": "Persistent Remaining Club Ability",
     "origin": 3,
-    "meaning": "A stable club adjustment in the goal-margin model after accounting for Elo and home effects. It applies through the difference between both opponents.",
-    "calculation": "One q is estimated per club within its league. It stays constant across seasons; pre-match Elo can still change each match."
+    "meaning": "A stable club adjustment in the model of goal margins after accounting for Elo and home effects. It applies through the difference between both opponents.",
+    "calculation": "One q is estimated per club within its league. It stays constant across seasons. Prematch Elo can still change each match."
   }
 };
 

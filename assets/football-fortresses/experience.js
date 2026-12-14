@@ -110,7 +110,7 @@
       ? direction === 'ascending' ? 'A to Z' : 'Z to A'
       : direction === 'ascending' ? 'low to high' : 'high to low';
     status.textContent = rows.length
-      ? 'Showing ' + (start + 1) + '–' + Math.min(start + pageSize, rows.length) + ' of ' + rows.length + (rows.length === 1 ? ' club' : ' clubs') + '. Sorted by ' + labels[sortKey] + ', ' + ordering + '.'
+      ? 'Showing ' + (start + 1) + ' to ' + Math.min(start + pageSize, rows.length) + ' of ' + rows.length + (rows.length === 1 ? ' club' : ' clubs') + '. Sorted by ' + labels[sortKey] + ', ' + ordering + '.'
       : 'No matching clubs.';
     document.getElementById('club-page-label').textContent = 'Page ' + (page + 1) + ' of ' + Math.max(1, Math.ceil(rows.length / pageSize));
     previous.disabled = page === 0;
